@@ -1,7 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:source_systems/viewmodels/auth_viewmodel.dart';
+import 'package:source_systems/views/splash.dart';
+import 'core/errors/error_handler.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
-  runApp(const MainApp());
+final GlobalKey<ScaffoldMessengerState> snackbarKey =
+    GlobalKey<ScaffoldMessengerState>();
+
+Future<void> main() async {
+  try {
+    WidgetsFlutterBinding.ensureInitialized();
+    await Supabase.initialize(
+      url: 'https://rgwqacwyomktogtjboii.supabase.co',
+      publishableKey: 'sb_publishable_1FRs2J3kS4UhkLDXBsLXRg_Rz89upbV',
+    );
+    runApp(const MainApp());
+  } catch (e) {
+    ErrorHandler.getMessage(snackbarKey.currentContext!, e);
+  }
 }
 
 class MainApp extends StatelessWidget {
@@ -9,11 +26,12 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
+    return MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => AuthViewModel())],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Flight Manager',
+        home: SplashScreen(),
       ),
     );
   }
