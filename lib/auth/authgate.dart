@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:source_systems/views/home.dart';
+import 'package:source_systems/auth/login.dart';
+import 'package:source_systems/views/splash.dart';
 
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
@@ -14,10 +18,10 @@ class AuthGate extends StatelessWidget {
 
         final session = snapshot.hasData ? snapshot.data!.session : null;
 
-        if(session!=null){
-          return const HomeScreen();
+        if (session != null) {
+          return const HomePage();
         } else {
-          return const LoginScreen();
+          return const Login();
         }
       },
     );
